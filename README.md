@@ -39,7 +39,7 @@ Everything you'd change day to day is in the `CONFIG` block at the top of **`js/
 Content to confirm or swap:
 
 - **Prices** in `shop.html` are placeholders.
-- **Cover art** is still missing for *The Statute Vol. 1*, *The Mountains & Molehills*, *Fight or Flight Mode* and *The Renaissance*. Put the images in `assets/img/` and swap the placeholder tiles in `music.html` for `<img>` tags.
+- **Cover art** is still missing for *The Statute Vol. 1*, *The Mountains & Molehills* and *Fight or Flight Mode*. Put the images in `assets/img/` and swap the placeholder tiles in `music.html` for `<img>` tags.
 - **Streaming links** currently go to Spotify, Apple Music and YouTube searches. Replace them with direct album links.
 - **Campaign video**: the Justice for Charlie page plays "The Waiting Room" for now. Replace the video ID (`data-yt="…"`) with the actual #JusticeForCharlie video.
 - **Events**: the calendar shows an empty state. A comment in `justice-for-charlie.html` explains how to add events.

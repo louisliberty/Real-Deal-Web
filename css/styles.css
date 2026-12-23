@@ -453,3 +453,7 @@ button.chip:hover{border-color:var(--paper)}
   .hero h1{font-size:clamp(96px,30vw,140px)}
 }
 .yt.charlie .play,.yt.feature .play{top:42%}
+.secure{font-family:var(--label);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.prod{display:flex;flex-direction:column}
+.prod .pr,.prod .sizes{margin-bottom:14px}
+.prod .add{margin-top:auto}

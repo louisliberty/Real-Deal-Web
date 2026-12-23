@@ -12,7 +12,8 @@ It's a plain static site (HTML, CSS and vanilla JavaScript) with no build step a
 | `music.html` | Full discography and music videos (they play in a lightbox) |
 | `battles.html` | KOTD title run, the fight card (battle videos) and the career timeline |
 | `justice-for-charlie.html` | Charlie's story, ways to help, events and the book (sky-blue theme) |
-| `shop.html` | Merch, CDs and the book, with filters and a cart drawer |
+| `shop.html` | Merch, CDs and the book, with filters and Stripe "Buy now" checkout |
+| `thanks.html` | Order-confirmed page that Stripe redirects to after payment |
 
 On phones, a bottom tab bar keeps every section one tap away.
 
@@ -24,21 +25,62 @@ Open `index.html` in a browser, or serve the folder:
 python3 -m http.server 8000   # then visit http://localhost:8000
 ```
 
-## Publish with GitHub Pages
+## Hosting: GitHub Pages (free)
 
-Go to the repo's **Settings → Pages**, choose *Deploy from a branch*, pick `main` and `/ (root)`, then save. The site goes live at `https://<user>.github.io/Real-Deal-Web/`. To use your own domain (for example realdealraps.com), add it under *Custom domain* on that same page.
+The site is served straight from the `main` branch. Any change pushed to `main` goes live within a minute or two.
 
-## Things to fill in before launch
+- **Live address:** `https://louisliberty.github.io/Real-Deal-Web/`
+- **Custom domain (realdealraps.com):**
+  1. Open the repo's **Settings → Pages**, enter `realdealraps.com` under *Custom domain*, and save. GitHub adds a `CNAME` file for you.
+  2. Where the domain is registered (Bandzoogle, GoDaddy, Namecheap, etc.), set these DNS records:
+     - Four `A` records for `@`: `185.199.108.153`, `185.199.109.153`, `185.199.110.153` and `185.199.111.153`
+     - A `CNAME` record for `www` pointing to `louisliberty.github.io`
+  3. Once the domain checks out, tick **Enforce HTTPS**.
+  4. Before you cancel Bandzoogle, export the mailing list and order history. If the domain is registered through Bandzoogle, transfer it first.
 
-Everything you'd change day to day is in the `CONFIG` block at the top of **`js/main.js`**:
+## Store checkout: Stripe Payment Links
 
-- **`checkoutUrl`**: the cart works, but checkout needs a store (Shopify, Big Cartel, Square, etc.). Until you add one, the Checkout button shows "coming soon".
-- **`signupUrl`**: the form action from your email-list provider (MailerLite, Mailchimp, etc.).
-- **`socials`**: Instagram, X, Facebook and TikTok URLs. Icons with no URL stay hidden.
+There's no monthly fee. Stripe takes its standard card processing fee on each sale. Fans can pay with a card, Apple Pay or Google Pay on Stripe's secure checkout page.
+
+**One-time setup in Stripe**
+
+1. Create a free account at stripe.com and add your bank account for payouts.
+2. Go to **Product catalog → Add product** and create each product with its price. For apparel, create one product per size (for example *Charlie T-Shirt, L*) so the order shows which size to ship.
+3. For each product, go to **Payment Links → New** and set:
+   - **Collect customers' addresses:** billing and shipping. Choose the countries you ship to.
+   - **Shipping rates:** add a flat rate (for example *Standard shipping $5*).
+   - **After payment:** "Don't show confirmation page" → redirect to `https://<your-site>/thanks.html`
+   - *Optional:* allow customers to adjust quantity.
+4. Copy each link (`https://buy.stripe.com/...`).
+
+**Connect the links to the site**
+
+Open **`js/main.js`** and paste each link into `STRIPE_LINKS`:
+
+```js
+const STRIPE_LINKS = {
+  "book": "https://buy.stripe.com/xxxx",
+  "tee:S": "https://buy.stripe.com/xxxx", "tee:M": "...", // one per size
+  ...
+};
+```
+
+Any product without a link shows "Online checkout is opening soon," so a fan never lands on a broken page. New orders show up in the Stripe dashboard and the Stripe mobile app, and Stripe emails the customer a receipt.
+
+**Sales tax:** Stripe Tax can calculate and collect it automatically (a paid add-on). Check with an accountant what applies in Pennsylvania before you enable it.
+
+**Adding a product later:** copy a product block in `shop.html`, change `data-id`, the name, the price and the image, then add its link to `STRIPE_LINKS`.
+
+## Other things to fill in
+
+In the `CONFIG` block at the top of `js/main.js`:
+
+- **`signupUrl`:** the form action from your email-list provider (MailerLite, Mailchimp, etc.).
+- **`socials`:** Instagram, X, Facebook and TikTok URLs. Icons with no URL stay hidden.
 
 Content to confirm or swap:
 
-- **Prices** in `shop.html` are placeholders.
+- **Prices** in `shop.html` are placeholders. Make them match the prices in Stripe.
 - **Cover art** is still missing for *The Statute Vol. 1*, *The Mountains & Molehills* and *Fight or Flight Mode*. Put the images in `assets/img/` and swap the placeholder tiles in `music.html` for `<img>` tags.
 - **Streaming links** currently go to Spotify, Apple Music and YouTube searches. Replace them with direct album links.
 - **Campaign video**: the Justice for Charlie page plays "The Waiting Room" for now. Replace the video ID (`data-yt="…"`) with the actual #JusticeForCharlie video.
@@ -50,7 +92,7 @@ Content to confirm or swap:
 ```
 index.html  music.html  battles.html  justice-for-charlie.html  shop.html
 css/styles.css          design system and layout (steel-mill theme)
-js/main.js              menu, video lightbox, sharing, shop filters, cart, signup
+js/main.js              menu, video lightbox, sharing, shop filters, Stripe checkout links, signup
 assets/img/             photos, album covers, merch, favicon
 assets/fonts/           self-hosted Bebas Neue, Oswald, Barlow Condensed, Special Elite (SIL OFL)
 ```

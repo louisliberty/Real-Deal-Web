@@ -4,13 +4,25 @@
 
   /* ---------- CONFIG: edit these when accounts/links are ready ---------- */
   const CONFIG = {
-    // Where the Checkout button sends people (Shopify, Big Cartel, Square, etc.).
-    // Leave empty to show a "checkout coming soon" message.
-    checkoutUrl: "",
     // Newsletter endpoint (e.g. a MailerLite / Mailchimp form action). Leave empty for a local thank-you.
     signupUrl: "",
     socials: { instagram: "", x: "", facebook: "", tiktok: "" },
     shareText: "Charlie's story. 2 years is not enough. #JusticeForCharlie",
+  };
+
+  /* ---------- STRIPE PAYMENT LINKS ----------
+     Paste each product's Stripe Payment Link (https://buy.stripe.com/...) here.
+     Apparel uses one link per size: "id:SIZE". Anything left empty shows
+     "checkout opening soon" instead of sending fans to a dead link. */
+  const STRIPE_LINKS = {
+    "book": "",
+    "tee:S": "", "tee:M": "", "tee:L": "", "tee:XL": "", "tee:2XL": "",
+    "beanie:OSFA": "",
+    "hoodie:S": "", "hoodie:M": "", "hoodie:L": "", "hoodie:XL": "", "hoodie:2XL": "",
+    "cd-statute-vol2": "",
+    "cd-charlie": "",
+    "cd-mount-oliver": "",
+    "cd-wme": "",
   };
 
   const $ = (s, r = document) => r.querySelector(s);
@@ -111,51 +123,18 @@
     $$("button", g).forEach((x) => x.setAttribute("aria-pressed", x === b));
   }));
 
-  /* ---------- cart (localStorage) ---------- */
-  const KEY = "rd-cart";
-  const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (_) { return []; } };
-  const save = (c) => { try { localStorage.setItem(KEY, JSON.stringify(c)); } catch (_) {} };
-  let cart = load();
-  const money = (n) => `$${n.toFixed(2)}`;
-  const drawer = $("#cart"), scrim = $(".scrim");
-
-  const render = () => {
-    const count = cart.reduce((n, i) => n + i.qty, 0);
-    $$("[data-cart-count]").forEach((el) => (el.textContent = count));
-    const lines = $("[data-cart-lines]");
-    if (!lines) return;
-    lines.innerHTML = cart.length
-      ? cart.map((i, idx) => `<div class="line"><img src="${i.img}" alt=""><div><h3>${i.name}</h3><p>${i.size ? i.size + " · " : ""}Qty ${i.qty} · ${money(i.price * i.qty)}</p></div><button type="button" data-remove="${idx}">Remove</button></div>`).join("")
-      : `<p style="color:var(--muted);padding:24px 0">Your cart is empty.</p>`;
-    $("[data-cart-total]").textContent = money(cart.reduce((n, i) => n + i.price * i.qty, 0));
-  };
-  const openCart = () => { drawer.classList.add("open"); scrim.classList.add("open"); drawer.setAttribute("aria-hidden", "false"); };
-  const closeCart = () => { drawer.classList.remove("open"); scrim.classList.remove("open"); drawer.setAttribute("aria-hidden", "true"); };
-
-  $$("[data-cart-open]").forEach((b) => b.addEventListener("click", openCart));
-  $$("[data-cart-close]").forEach((b) => b.addEventListener("click", closeCart));
-  $("[data-cart-lines]")?.addEventListener("click", (e) => {
-    const r = e.target.closest("[data-remove]"); if (!r) return;
-    cart.splice(+r.dataset.remove, 1); save(cart); render();
-  });
-  $$("[data-add]").forEach((b) => b.addEventListener("click", () => {
+  /* ---------- Stripe "Buy now" ---------- */
+  $$("[data-buy]").forEach((b) => b.addEventListener("click", () => {
     const p = b.closest(".prod");
-    const size = $(".sizes [aria-pressed='true']", p)?.textContent || "";
-    const item = { id: p.dataset.id, name: p.dataset.name, price: +p.dataset.price, img: p.dataset.img, size, qty: 1 };
-    const found = cart.find((i) => i.id === item.id && i.size === item.size);
-    found ? found.qty++ : cart.push(item);
-    save(cart); render(); openCart();
+    const size = $(".sizes [aria-pressed='true']", p)?.textContent.trim();
+    const url = STRIPE_LINKS[size ? `${p.dataset.id}:${size}` : p.dataset.id];
+    if (url) location.href = url;
+    else toast("Online checkout is opening soon");
   }));
-  $("[data-checkout]")?.addEventListener("click", () => {
-    if (CONFIG.checkoutUrl) location.href = CONFIG.checkoutUrl;
-    else toast("Online checkout is coming soon");
-  });
 
   document.addEventListener("keydown", (e) => {
     if (e.key !== "Escape") return;
     if (modal?.classList.contains("open")) closeVideo();
-    if (drawer?.classList.contains("open")) closeCart();
   });
 
-  render();
 })();

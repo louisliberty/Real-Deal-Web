@@ -39,8 +39,7 @@ The site is served straight from the `main` branch. Any change pushed to `main` 
      - Four `A` records for `@`: `185.199.108.153`, `185.199.109.153`, `185.199.110.153` and `185.199.111.153`
      - A `CNAME` record for `www` pointing to `louisliberty.github.io`
   3. Once the domain checks out, tick **Enforce HTTPS**.
-  4. Update the site address used in canonical tags and social previews: find and replace `https://louisliberty.github.io/Real-Deal-Web` with `https://realdealraps.com` across all `.html` files (or ask Claude to do it).
-  5. Before you cancel Bandzoogle, export the mailing list and order history. If the domain is registered through Bandzoogle, transfer it first.
+  4. Before you cancel Bandzoogle, export the mailing list and order history. If the domain is registered through Bandzoogle, transfer it first.
 
 ## Store checkout: Stripe Payment Links
 
@@ -106,7 +105,7 @@ assets/fonts/           self-hosted Bebas Neue, Oswald, Barlow Condensed, Specia
 
 ### SEO
 
-- Every public page has a self-referencing `<link rel="canonical">` pointing to its full address, plus a matching `og:url`.
+- Every public page has a self-referencing `<link rel="canonical">` with its full **realdealraps.com** address (for example `https://realdealraps.com/rap-battles/`), plus a matching `og:url`. These already use the custom domain, so nothing needs to change when the domain is pointed here.
 - `/thanks/` has `<meta name="robots" content="noindex, follow">`, so the order confirmation page stays out of search results.
 - The old `.html` forwarders are also marked noindex, and their canonical points to the new URL.
 

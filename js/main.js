@@ -151,6 +151,13 @@
   const qf = new URLSearchParams(location.search).get("filter");
   if (qf && $(`[data-filter="${qf}"]`)) applyFilter(qf);
 
+  /* battle filters */
+  $$("[data-bfilter]").forEach((c) => c.addEventListener("click", () => {
+    const key = c.dataset.bfilter;
+    $$("[data-bfilter]").forEach((x) => x.classList.toggle("on", x === c));
+    $$(".bout[data-cats]").forEach((b) => (b.hidden = key !== "all" && !b.dataset.cats.split(" ").includes(key)));
+  }));
+
   /* size pickers */
   $$(".sizes").forEach((g) => g.addEventListener("click", (e) => {
     const b = e.target.closest("button"); if (!b) return;

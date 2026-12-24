@@ -11,7 +11,7 @@ It's a plain static site (HTML, CSS and vanilla JavaScript) with no build step a
 | `index.html` | Home: hero, career ticker, hub tiles and the latest album |
 | `music.html` | Full discography and featured music videos |
 | `videos.html` | All 40 official music videos, newest first, each playing in a lightbox |
-| `battles.html` | KOTD title run, the fight card (battle videos) and the career timeline |
+| `rap-battles.html` | KOTD title run, the top 10 battles (newest first, filterable by league) and the career timeline. `battles.html` forwards here. |
 | `justice-for-charlie.html` | Charlie's story, ways to help, events and the book (sky-blue theme) |
 | `shop.html` | Merch, CDs and the book, with filters and Stripe "Buy now" checkout |
 | `thanks.html` | Order-confirmed page that Stripe redirects to after payment |

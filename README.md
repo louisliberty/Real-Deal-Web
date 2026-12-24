@@ -39,7 +39,7 @@ The site is served straight from the `main` branch. Any change pushed to `main` 
      - Four `A` records for `@`: `185.199.108.153`, `185.199.109.153`, `185.199.110.153` and `185.199.111.153`
      - A `CNAME` record for `www` pointing to `louisliberty.github.io`
   3. Once the domain checks out, tick **Enforce HTTPS**.
-  4. Update the site address used in canonical tags and social previews. It's in two places: `SITE_URL` in the build script, or a find-and-replace across the HTML files from `https://louisliberty.github.io/Real-Deal-Web` to `https://realdealraps.com`.
+  4. Update the site address used in canonical tags and social previews: find and replace `https://louisliberty.github.io/Real-Deal-Web` with `https://realdealraps.com` across all `.html` files (or ask Claude to do it).
   5. Before you cancel Bandzoogle, export the mailing list and order history. If the domain is registered through Bandzoogle, transfer it first.
 
 ## Store checkout: Stripe Payment Links

@@ -6,21 +6,23 @@ It's a plain static site (HTML, CSS and vanilla JavaScript) with no build step a
 
 ## Pages
 
+Every page lives in its own folder, so URLs are clean: `/music/`, `/videos/`, `/rap-battles/`, `/justice-for-charlie/`, `/shop/`, `/thanks/`. The old `.html` addresses (and `/battles.html`) still exist as tiny pages that forward to the new URLs, so existing links and bookmarks keep working.
+
 | File | Page |
 |---|---|
 | `index.html` | Home: hero, career ticker, hub tiles and the latest album |
-| `music.html` | All 8 albums with Bandcamp players to stream and buy (latest release featured), plus featured music videos |
-| `videos.html` | All 40 official music videos, newest first, each playing in a lightbox |
-| `rap-battles.html` | KOTD title run, the top 10 battles (newest first, filterable by league) and the career timeline. `battles.html` forwards here. |
-| `justice-for-charlie.html` | Charlie's story, ways to help, events and the book (sky-blue theme) |
-| `shop.html` | Merch, CDs and the book, with filters and Stripe "Buy now" checkout |
-| `thanks.html` | Order-confirmed page that Stripe redirects to after payment |
+| `music/index.html` | All 8 albums with Bandcamp players to stream and buy (latest release featured), plus featured music videos |
+| `videos/index.html` | All 40 official music videos, newest first, each playing in a lightbox |
+| `rap-battles/index.html` | KOTD title run, the top 10 battles (newest first, filterable by league) and the career timeline |
+| `justice-for-charlie/index.html` | Charlie's story, ways to help, events and the book (sky-blue theme) |
+| `shop/index.html` | Merch, CDs and the book, with filters and Stripe "Buy now" checkout |
+| `thanks/index.html` | Order-confirmed page that Stripe redirects to after payment |
 
 On phones, a bottom tab bar keeps every section one tap away.
 
 ## Run it locally
 
-Open `index.html` in a browser, or serve the folder:
+Serve the folder with any local web server. Opening the files directly won't work, because links go to folder URLs like `/music/`:
 
 ```bash
 python3 -m http.server 8000   # then visit http://localhost:8000
@@ -50,7 +52,7 @@ There's no monthly fee. Stripe takes its standard card processing fee on each sa
 3. For each product, go to **Payment Links → New** and set:
    - **Collect customers' addresses:** billing and shipping. Choose the countries you ship to.
    - **Shipping rates:** add a flat rate (for example *Standard shipping $5*).
-   - **After payment:** "Don't show confirmation page" → redirect to `https://<your-site>/thanks.html`
+   - **After payment:** "Don't show confirmation page" → redirect to `https://<your-site>/thanks/`
    - *Optional:* allow customers to adjust quantity.
 4. Copy each link (`https://buy.stripe.com/...`).
 
@@ -70,7 +72,7 @@ Any product without a link shows "Online checkout is opening soon," so a fan nev
 
 **Sales tax:** Stripe Tax can calculate and collect it automatically (a paid add-on). Check with an accountant what applies in Pennsylvania before you enable it.
 
-**Adding a product later:** copy a product block in `shop.html`, change `data-id`, the name, the price and the image, then add its link to `STRIPE_LINKS`.
+**Adding a product later:** copy a product block in `shop/index.html`, change `data-id`, the name, the price and the image, then add its link to `STRIPE_LINKS`.
 
 ## Other things to fill in
 
@@ -81,18 +83,20 @@ In the `CONFIG` block at the top of `js/main.js`:
 
 Content to confirm or swap:
 
-- **Prices** in `shop.html` are placeholders. Make them match the prices in Stripe.
-- **New album:** on Bandcamp, open the album, click *Share / Embed*, and copy the number after `album=`. Then add a new album card at the top of the grid in `music.html` (copy an existing `<article class="bcard">` block and change the album number, title, date and link).
-- **New videos:** copy an existing `<article class="vcard">` block at the top of the grid in `videos.html`, then change the YouTube ID (in both `data-yt` and the thumbnail URL), the title and the credit line.
+- **Prices** in `shop/index.html` are placeholders. Make them match the prices in Stripe.
+- **New album:** on Bandcamp, open the album, click *Share / Embed*, and copy the number after `album=`. Then add a new album card at the top of the grid in `music/index.html` (copy an existing `<article class="bcard">` block and change the album number, title, date and link).
+- **New videos:** copy an existing `<article class="vcard">` block at the top of the grid in `videos/index.html`, then change the YouTube ID (in both `data-yt` and the thumbnail URL), the title and the credit line.
 - **Spotify and Apple Music links** on the home page go to search results. Replace them with direct album links.
 - **Campaign video**: the Justice for Charlie page plays "The Waiting Room" for now. Replace the video ID (`data-yt="…"`) with the actual #JusticeForCharlie video.
-- **Events**: the calendar shows an empty state. A comment in `justice-for-charlie.html` explains how to add events.
+- **Events**: the calendar shows an empty state. A comment in `justice-for-charlie/index.html` explains how to add events.
 - **Story copy and legal review**: Trevor should approve the Justice for Charlie wording before launch.
 
 ## Structure
 
 ```
-index.html  music.html  battles.html  justice-for-charlie.html  shop.html
+index.html               home page
+music/ videos/ rap-battles/ justice-for-charlie/ shop/ thanks/   one folder per page (index.html inside)
+*.html                   forwarders from the old URLs
 css/styles.css          design system and layout (steel-mill theme)
 js/main.js              menu, video lightbox, sharing, shop filters, Stripe checkout links, signup
 assets/img/             photos, album covers, merch, favicon

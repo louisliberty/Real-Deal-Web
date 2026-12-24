@@ -174,7 +174,7 @@ button.chip:hover{border-color:var(--paper)}
    ========================================================= */
 .page-head{position:relative;background:linear-gradient(180deg,#151618,#111213);overflow:hidden}
 .page-head .big{font-family:var(--display);font-weight:400;font-size:clamp(110px,14vw,200px);line-height:.8;color:var(--paper);margin-top:16px}
-.page-head .ghost{position:absolute;right:var(--pad);top:50%;transform:translateY(-50%);font-family:var(--display);font-size:clamp(120px,18vw,260px);line-height:.8;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.07);pointer-events:none;white-space:nowrap}
+.page-head div.ghost{position:absolute;right:var(--pad);top:50%;transform:translateY(-50%);font-family:var(--display);font-size:clamp(120px,18vw,260px);line-height:.8;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.07);pointer-events:none;white-space:nowrap}
 .page-head .lede{max-width:640px;margin-top:20px}
 
 /* =========================================================
@@ -416,7 +416,7 @@ button.chip:hover{border-color:var(--paper)}
   .story .wrap{gap:48px}
   .portrait .dates{left:10px}
   .give{grid-template-columns:1fr;gap:16px}
-  .page-head .ghost{display:none}
+  .page-head div.ghost{display:none}
 
   /* thumb-friendly tab bar */
   body{padding-bottom:76px}
@@ -457,3 +457,14 @@ button.chip:hover{border-color:var(--paper)}
 .prod{display:flex;flex-direction:column}
 .prod .pr,.prod .sizes{margin-bottom:14px}
 .prod .add{margin-top:auto}
+
+/* videos page */
+.vgrid3{display:grid;grid-template-columns:repeat(3,1fr);gap:40px 24px}
+.vcard h3{font-family:var(--display);font-weight:400;font-size:clamp(30px,2.6vw,38px);line-height:.95;color:var(--paper);margin-top:16px}
+.vcard p{font-size:17px;color:var(--muted);margin-top:4px}
+.yt.card{aspect-ratio:16/9}
+.yt.card::before{background:linear-gradient(0deg,rgba(8,8,9,.55),rgba(8,8,9,.1))}
+.yt.card .play{width:64px;height:64px;margin:-32px 0 0 -32px;box-shadow:0 0 0 8px rgba(255,106,19,.18)}
+.yt.card .play::after{border-left-width:18px;border-top-width:11px;border-bottom-width:11px;margin-left:5px}
+@media (max-width:1100px){.vgrid3{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.vgrid3{grid-template-columns:1fr}}

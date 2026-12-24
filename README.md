@@ -9,7 +9,7 @@ It's a plain static site (HTML, CSS and vanilla JavaScript) with no build step a
 | File | Page |
 |---|---|
 | `index.html` | Home: hero, career ticker, hub tiles and the latest album |
-| `music.html` | Full discography and featured music videos |
+| `music.html` | All 8 albums with Bandcamp players to stream and buy (latest release featured), plus featured music videos |
 | `videos.html` | All 40 official music videos, newest first, each playing in a lightbox |
 | `rap-battles.html` | KOTD title run, the top 10 battles (newest first, filterable by league) and the career timeline. `battles.html` forwards here. |
 | `justice-for-charlie.html` | Charlie's story, ways to help, events and the book (sky-blue theme) |
@@ -82,9 +82,9 @@ In the `CONFIG` block at the top of `js/main.js`:
 Content to confirm or swap:
 
 - **Prices** in `shop.html` are placeholders. Make them match the prices in Stripe.
-- **Cover art** is still missing for *The Statute Vol. 1*, *The Mountains & Molehills* and *Fight or Flight Mode*. Put the images in `assets/img/` and swap the placeholder tiles in `music.html` for `<img>` tags.
+- **New album:** on Bandcamp, open the album, click *Share / Embed*, and copy the number after `album=`. Then add a new album card at the top of the grid in `music.html` (copy an existing `<article class="bcard">` block and change the album number, title, date and link).
 - **New videos:** copy an existing `<article class="vcard">` block at the top of the grid in `videos.html`, then change the YouTube ID (in both `data-yt` and the thumbnail URL), the title and the credit line.
-- **Streaming links** currently go to Spotify, Apple Music and YouTube searches. Replace them with direct album links.
+- **Spotify and Apple Music links** on the home page go to search results. Replace them with direct album links.
 - **Campaign video**: the Justice for Charlie page plays "The Waiting Room" for now. Replace the video ID (`data-yt="…"`) with the actual #JusticeForCharlie video.
 - **Events**: the calendar shows an empty state. A comment in `justice-for-charlie.html` explains how to add events.
 - **Story copy and legal review**: Trevor should approve the Justice for Charlie wording before launch.

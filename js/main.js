@@ -37,6 +37,40 @@
     toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2600);
   };
 
+  /* ---------- keep scroll position on refresh / hard refresh ----------
+     The browser's own restore can animate from the top or land early before
+     images load, so remember the position per page and put it back instantly. */
+  const SCROLL_KEY = "rd-scroll:" + location.pathname;
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  const saveScroll = () => { try { sessionStorage.setItem(SCROLL_KEY, String(window.scrollY)); } catch (_) {} };
+  addEventListener("pagehide", saveScroll);
+  addEventListener("beforeunload", saveScroll);
+  const nav0 = performance.getEntriesByType?.("navigation")[0];
+  const isReload = nav0 ? nav0.type === "reload" : performance.navigation?.type === 1;
+  if (isReload && !location.hash) {
+    const y = parseInt(sessionStorage.getItem(SCROLL_KEY) || "0", 10);
+    if (y > 0) {
+      const go = () => window.scrollTo({ top: y, left: 0, behavior: "instant" });
+      // Show the revealed state above the fold immediately so nothing animates in on refresh.
+      document.documentElement.classList.add("restoring");
+      go();
+      addEventListener("load", go, { once: true });
+      requestAnimationFrame(() => document.documentElement.classList.remove("restoring"));
+    }
+  }
+
+  /* smooth scrolling for in-page links only */
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a || a.getAttribute("href").length < 2) return;
+    const el = document.querySelector(a.getAttribute("href"));
+    if (!el) return;
+    e.preventDefault();
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    history.pushState(null, "", a.getAttribute("href"));
+  });
+
   /* year */
   $$("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));
 

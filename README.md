@@ -10,7 +10,7 @@ It's a plain static site (HTML, CSS and vanilla JavaScript) with no build step a
 |---|---|
 | `index.html` | Home: hero, career ticker, hub tiles and the latest album |
 | `music.html` | Full discography and featured music videos |
-| `videos.html` | All official music videos (migrated from realdealraps.com/tracks), each playing in a lightbox |
+| `videos.html` | All 40 official music videos, newest first, each playing in a lightbox |
 | `battles.html` | KOTD title run, the fight card (battle videos) and the career timeline |
 | `justice-for-charlie.html` | Charlie's story, ways to help, events and the book (sky-blue theme) |
 | `shop.html` | Merch, CDs and the book, with filters and Stripe "Buy now" checkout |
@@ -83,7 +83,7 @@ Content to confirm or swap:
 
 - **Prices** in `shop.html` are placeholders. Make them match the prices in Stripe.
 - **Cover art** is still missing for *The Statute Vol. 1*, *The Mountains & Molehills* and *Fight or Flight Mode*. Put the images in `assets/img/` and swap the placeholder tiles in `music.html` for `<img>` tags.
-- **New videos:** add a line to the `VIDEOS` list in `videos.html` (copy an existing `<article class="vcard">` block and change the YouTube ID and title).
+- **New videos:** copy an existing `<article class="vcard">` block at the top of the grid in `videos.html`, then change the YouTube ID (in both `data-yt` and the thumbnail URL), the title and the credit line.
 - **Streaming links** currently go to Spotify, Apple Music and YouTube searches. Replace them with direct album links.
 - **Campaign video**: the Justice for Charlie page plays "The Waiting Room" for now. Replace the video ID (`data-yt="…"`) with the actual #JusticeForCharlie video.
 - **Events**: the calendar shows an empty state. A comment in `justice-for-charlie.html` explains how to add events.

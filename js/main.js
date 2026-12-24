@@ -62,7 +62,7 @@
 
   /* ---------- YouTube: thumbnails + lightbox ---------- */
   const thumb = (id) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
-  $$(".yt[data-yt]").forEach((b) => {
+  $$(".yt[data-yt]:not(.card)").forEach((b) => {
     b.style.backgroundImage = `url(${thumb(b.dataset.yt)})`;
   });
   $$("[data-yt-thumb]").forEach((s) => (s.style.backgroundImage = `url(${thumb(s.dataset.ytThumb)})`));

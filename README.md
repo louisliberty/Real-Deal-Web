@@ -73,7 +73,7 @@ window.STRIPE_LINKS = {
 
 Any option without a link shows "Online checkout is opening soon," so a fan never lands on a broken page. Digital albums don't use Stripe: their buttons go straight to the album on Bandcamp, which handles the download. New orders show up in the Stripe dashboard and the Stripe mobile app, and Stripe emails the customer a receipt.
 
-**Products, colors, sizes and prices** live on each product page in `shop/<product>/index.html` (the `data-product` block lists every color, size, price and which sizes are sold out). Prices follow the old store: tees $30 (2XL $33, 3XL $35, 4XL $37), hoodies $50 (2XL $53, 3XL $55, 4XL $57), crewneck $40 (2XL $43), tank, beanie, snapback and book $30. Anything without a price shows "Coming soon."
+**Products, colors, sizes and prices** live on each product page in `shop/<product>/index.html` (the `data-product` block lists every color, size, price and which sizes are sold out). Every price, size and sold-out size matches the realdealraps.com store as of December 2026. Most listings are $30 / $50 / $40 with a 2XL–4XL upcharge; a few charge $32 rather than $33 for 2XL, exactly as on the old store.
 
 **Sales tax:** Stripe Tax can calculate and collect it automatically (a paid add-on). Check with an accountant what applies in Pennsylvania before you enable it.
 
@@ -88,8 +88,7 @@ In the `CONFIG` block at the top of `js/main.js`:
 
 Content to confirm or swap:
 
-- **CDs** show as "Not available" on each album page until a price is added. Digital albums are always bought on Bandcamp ($10).
-- **Still unpriced (showing "Coming soon"):** the white Charlie hoodie, the navy and white Charlie tanks, the Ya Boy RD Da Chef tee and tank, and the Raise It tee.
+- **Albums:** digital albums are always bought on Bandcamp ($10). CDs are $20 through Stripe for *The Statute Vol. 2*, *The Statute Vol. 1*, *Charlie*, *The Mount Oliver Project* and *The Working Man's Emcee*. Albums without a CD show the CD option greyed out as "Not available." The *Charlie* CD can be signed on request, so add a custom text field to its Stripe payment link (for example "Name to sign to (optional)").
 - **New album:** on Bandcamp, open the album, click *Share / Embed*, and copy the number after `album=`. Then add a new album card at the top of the grid in `music/index.html` (copy an existing `<article class="bcard">` block and change the album number, title, date and link).
 - **New videos:** copy an existing `<article class="vcard">` block at the top of the grid in `videos/index.html`, then change the YouTube ID (in both `data-yt` and the thumbnail URL), the title and the credit line.
 - **Spotify and Apple Music links** on the home page go to search results. Replace them with direct album links.

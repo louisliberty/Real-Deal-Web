@@ -650,3 +650,4 @@ iframe.bc{display:block;width:100%;border:0;background:#1b1d20}
 .foot-base{color:#a8a297;border-top-color:#3a3f46}
 .bcard h3 a,.h-link{color:inherit;transition:color .2s}
 .bcard h3 a:hover,.h-link:hover{color:var(--molten)}
+.callout{max-width:440px;margin:0;padding:16px 20px;border:1px solid #3a3f46;border-left:3px solid var(--molten);background:rgba(255,255,255,.025);font-size:18px;line-height:1.45;color:#cfc9bf}

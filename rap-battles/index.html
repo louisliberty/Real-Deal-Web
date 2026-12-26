@@ -20,8 +20,8 @@
 <meta name="twitter:image" content="https://louisliberty.github.io/Real-Deal-Web/assets/img/og-image.jpg">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/bebas-neue-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../css/styles.css?v=8bfeebe4">
-<script src="../js/main.js?v=8bfeebe4" defer></script>
+<link rel="stylesheet" href="../css/styles.css?v=f6b8413d">
+<script src="../js/main.js?v=f6b8413d" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -110,12 +110,13 @@
 </div>
 <div class="scrim" data-cart-close></div>
 <aside class="drawer" id="cart" aria-label="Shopping cart" aria-hidden="true">
-  <div class="drawer-head"><h2>Your Cart</h2><button class="drawer-x" type="button" data-cart-close aria-label="Close cart">✕</button></div>
+  <div class="drawer-head"><h2>Your Cart</h2><button class="drawer-x" type="button" data-cart-close aria-label="Close cart"><span>Close</span> ✕</button></div>
   <div class="drawer-body" data-cart-lines></div>
   <div class="drawer-foot">
     <div class="total"><span>Subtotal</span><span data-cart-total>$0</span></div>
     <p class="drawer-note">Shipping, if any, is shown at checkout.</p>
     <button class="btn wide" type="button" data-checkout>Checkout</button>
+    <button class="keep-shopping" type="button" data-cart-close>← Keep shopping</button>
     <p class="secure">🔒 Secure checkout by Stripe · Cards · Apple Pay · Google Pay</p>
   </div>
 </aside>

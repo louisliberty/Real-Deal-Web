@@ -767,3 +767,8 @@ iframe.bc{display:block;width:100%;border:0;background:#1b1d20}
 @media (max-width:700px){.bcard-cover{width:76px;height:76px}.bcard-head{gap:14px}}
 .bcard-head,.bcard-head{flex-direction:row!important;flex-wrap:nowrap}
 .bcard-title .chip{display:inline-block;margin-top:10px;width:auto}
+/* cart drawer: clearer ways to get back to shopping */
+.drawer-x{width:auto;padding:0 14px;gap:8px;display:inline-flex;align-items:center;font-family:var(--label);font-size:13px;letter-spacing:.16em;text-transform:uppercase}
+.keep-shopping{display:block;width:100%;margin-top:10px;padding:15px;background:transparent;border:1px solid #4a5058;color:var(--paper);font-family:var(--label);font-size:14px;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;transition:border-color .2s,color .2s}
+.keep-shopping:hover{border-color:var(--molten);color:var(--molten)}
+@media (max-width:560px){.drawer{width:calc(100% - 40px)!important;max-width:none}}

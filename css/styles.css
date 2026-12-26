@@ -698,3 +698,20 @@ iframe.bc{display:block;width:100%;border:0;background:#1b1d20}
   .hero-photo::after{background:linear-gradient(0deg,#0d0d0e 0%,rgba(13,13,14,0) 55%)}
 }
 .hero h1{margin-top:0}
+
+/* ---------- Home catalog tiles: clear cards (photo + caption bar) ---------- */
+.tiles{grid-template-rows:310px 310px;gap:20px}
+.tile{display:flex;flex-direction:column;border:1px solid #3a3f46;background:#16181b;transition:border-color .2s,transform .2s}
+.tile:hover{border-color:var(--molten);transform:translateY(-3px)}
+.tile .bg{position:relative;inset:auto;flex:1;min-height:0;filter:grayscale(1) contrast(1.05) brightness(.8);transition:filter .35s,transform .6s}
+.tile:hover .bg{filter:grayscale(0) brightness(.95)}
+.tile .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 20px;background:#16181b;border-top:3px solid var(--molten);position:relative;z-index:1}
+.tile h3{font-size:clamp(30px,2.6vw,40px);margin:0;line-height:1}
+.tile p{font-family:var(--label);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#a9a399;margin-top:6px}
+.tile .arrow{position:static;flex:none;width:44px;height:44px}
+.tile.jfc .bar{border-top-color:#7fb8ec}
+.tile.jfc:hover{border-color:#7fb8ec}
+.tile.jfc:hover .arrow{background:#7fb8ec;border-color:#7fb8ec}
+.tile.jfc h3{font-size:clamp(26px,2.2vw,34px)}
+@media (max-width:880px){.tile,.tile.big{min-height:300px}}
+@media (max-width:560px){.tile,.tile.big{min-height:250px}}

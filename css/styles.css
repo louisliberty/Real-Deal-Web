@@ -729,3 +729,7 @@ iframe.bc{display:block;width:100%;border:0;background:#1b1d20}
 .tile .bar .arrow{background:#16181b;border-color:#16181b;color:var(--molten);transition:background .2s,color .2s,transform .2s}
 .tile.jfc .bar .arrow{color:#7fb8ec}
 .tile:hover .bar .arrow,.tile.jfc:hover .bar .arrow{background:#16181b;border-color:#16181b;color:var(--paper);transform:translateX(3px)}
+/* signup: focus highlights the whole field cleanly instead of an outline spilling over the button */
+.signup input:focus,.signup input:focus-visible{outline:none}
+.signup:focus-within{border-color:var(--molten);box-shadow:0 0 0 1px var(--molten)}
+.signup button:focus-visible{outline:2px solid #111;outline-offset:-5px}

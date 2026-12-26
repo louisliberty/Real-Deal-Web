@@ -4,6 +4,9 @@
 
   /* ---------- CONFIG: edit these when accounts/links are ready ---------- */
   const CONFIG = {
+    // Address of the Cloudflare checkout service (see README "Cart & checkout"), e.g.
+    // "https://realdeal-checkout.<your-account>.workers.dev". Empty = "checkout opening soon".
+    checkoutUrl: "",
     // Newsletter endpoint (e.g. a MailerLite / Mailchimp form action). Leave empty for a local thank-you.
     signupUrl: "",
     socials: { instagram: "", x: "", facebook: "", tiktok: "" },
@@ -144,9 +147,66 @@
   }));
 
   /* ---------- product pages: gallery, colors, sizes, formats, checkout ---------- */
-  const LINKS = window.STRIPE_LINKS || {};
   const fmt = (n) => "$" + (Number.isInteger(n) ? n : n.toFixed(2));
-  const goBuy = (key) => { const url = LINKS[key]; if (url) location.href = url; else toast("Online checkout is opening soon"); };
+
+  /* ---------- cart (saved in this browser) ---------- */
+  const CART_KEY = "rd-cart-v2";
+  const loadCart = () => { try { return JSON.parse(localStorage.getItem(CART_KEY)) || []; } catch (_) { return []; } };
+  const saveCart = (c) => { try { localStorage.setItem(CART_KEY, JSON.stringify(c)); } catch (_) {} };
+  let cart = loadCart();
+  const drawer = $("#cart"), scrim = $(".scrim");
+  const siteRoot = (() => { const l = $('link[rel="stylesheet"]'); return l ? l.href.replace(/css\/styles\.css.*$/, "") : location.origin + "/"; })();
+  const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  const renderCart = () => {
+    const count = cart.reduce((n, i) => n + i.qty, 0);
+    $$("[data-cart-count]").forEach((el) => (el.textContent = count));
+    const lines = $("[data-cart-lines]");
+    if (!lines) return;
+    lines.innerHTML = cart.length
+      ? cart.map((i, idx) => `<div class="line">
+          <a href="${esc(i.url)}"><img src="${esc(i.img)}" alt=""></a>
+          <div><h3><a href="${esc(i.url)}">${esc(i.name)}</a></h3><p>${esc(i.variant || "")}</p>
+            <div class="qty" role="group" aria-label="Quantity"><button type="button" data-dec="${idx}" aria-label="Less">−</button><span>${i.qty}</span><button type="button" data-inc="${idx}" aria-label="More">+</button></div></div>
+          <div class="line-r"><b>${fmt(i.price * i.qty)}</b><button type="button" class="rm" data-remove="${idx}">Remove</button></div>
+        </div>`).join("")
+      : `<p class="cart-empty">Your cart is empty.</p><a class="btn ghost sm" href="${siteRoot}shop/">Browse the shop</a>`;
+    $("[data-cart-total]").textContent = fmt(cart.reduce((n, i) => n + i.price * i.qty, 0));
+    const co = $("[data-checkout]"); if (co) co.disabled = !cart.length;
+  };
+  const openCart = () => { drawer.classList.add("open"); scrim.classList.add("open"); drawer.setAttribute("aria-hidden", "false"); document.body.style.overflow = "hidden"; };
+  const closeCart = () => { drawer.classList.remove("open"); scrim.classList.remove("open"); drawer.setAttribute("aria-hidden", "true"); document.body.style.overflow = ""; };
+  const addToCart = (item) => {
+    const found = cart.find((i) => i.key === item.key);
+    if (found) found.qty = Math.min(10, found.qty + 1); else cart.push({ ...item, qty: 1 });
+    saveCart(cart); renderCart(); openCart();
+  };
+  $$("[data-cart-open]").forEach((b) => b.addEventListener("click", openCart));
+  $$("[data-cart-close]").forEach((b) => b.addEventListener("click", closeCart));
+  $("[data-cart-lines]")?.addEventListener("click", (e) => {
+    const t = e.target.closest("button"); if (!t) return;
+    const i = +(t.dataset.inc ?? t.dataset.dec ?? t.dataset.remove);
+    if (t.dataset.inc != null) cart[i].qty = Math.min(10, cart[i].qty + 1);
+    else if (t.dataset.dec != null) { cart[i].qty--; if (cart[i].qty < 1) cart.splice(i, 1); }
+    else if (t.dataset.remove != null) cart.splice(i, 1);
+    saveCart(cart); renderCart();
+  });
+  $("[data-checkout]")?.addEventListener("click", async (e) => {
+    const btn = e.currentTarget;
+    if (!cart.length) return;
+    if (!CONFIG.checkoutUrl) return toast("Online checkout is opening soon");
+    btn.disabled = true; const label = btn.textContent; btn.textContent = "Opening secure checkout…";
+    try {
+      const r = await fetch(CONFIG.checkoutUrl, { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ items: cart.map((i) => ({ key: i.key, qty: i.qty })), returnBase: siteRoot }) });
+      const d = await r.json();
+      if (d.url) { location.href = d.url; return; }
+      toast(d.error || "Checkout isn't available right now");
+    } catch (_) { toast("Checkout isn't available right now"); }
+    btn.disabled = false; btn.textContent = label;
+  });
+  if ($("[data-clear-cart]")) { cart = []; saveCart(cart); }
+  renderCart();
 
   const gal = $("[data-gallery]");
   const galMain = $("[data-gallery-main]");
@@ -165,7 +225,7 @@
       if (!priced) { priceEl.textContent = color.sizes ? "Sold out" : "Coming soon"; }
       else priceEl.textContent = fmt(color.sizes ? (sel ? sel.price : inStock()[0].price) : color.price);
       buy.disabled = !priced || (color.sizes && !sel);
-      buy.textContent = !priced ? (color.sizes ? "Sold out" : "Coming soon") : (color.sizes && !sel ? "Pick a size" : "Buy now");
+      buy.textContent = !priced ? (color.sizes ? "Sold out" : "Not available") : (color.sizes && !sel ? "Pick a size" : "Add to cart");
     };
     const renderSizes = () => {
       const list = color.sizes || [];
@@ -188,7 +248,15 @@
     pp.addEventListener("click", (e) => {
       const c = e.target.closest("[data-color]");
       if (c) return pickColor(c.dataset.color, true);
-      if (e.target.closest("[data-buy]")) goBuy([p.id, p.multi && color.key ? color.key : null, color.sizes ? size : null].filter(Boolean).join(":"));
+      if (e.target.closest("[data-buy]")) {
+        const sel = color.sizes ? color.sizes.find((x) => x.s === size) : null;
+        addToCart({
+          key: [p.id, p.multi && color.key ? color.key : null, color.sizes ? size : null].filter(Boolean).join(":"),
+          name: p.name, variant: [color.key ? color.label : "", size ? "Size " + size : ""].filter(Boolean).join(" · "),
+          price: sel ? sel.price : color.price, img: color.img.replace(/^(\.\.\/)+/, siteRoot),
+          url: location.pathname + (color.key && p.colors.length > 1 ? `?color=${color.key}` : ""),
+        });
+      }
     });
     sizesEl.addEventListener("change", (e) => { size = e.target.value; update(); });
     pickColor(new URLSearchParams(location.search).get("color") || color.key, false);
@@ -201,19 +269,24 @@
     let f = a.formats[0];
     const update = () => {
       priceEl.textContent = fmt(f.price);
-      buy.textContent = f.key === "digital" ? "Buy on Bandcamp" : "Buy CD";
+      buy.textContent = f.key === "digital" ? "Buy on Bandcamp" : "Add CD to cart";
     };
     ap.addEventListener("change", (e) => {
       const next = e.target.name === "fmt" && a.formats.find((x) => x.key === e.target.value);
       if (next && next.available) { f = next; update(); }
     });
-    buy.addEventListener("click", () => f.key === "digital" ? window.open(f.url, "_blank", "noopener") : goBuy(`${a.id}:cd`));
+    buy.addEventListener("click", () => {
+      if (f.key === "digital") return window.open(f.url, "_blank", "noopener");
+      addToCart({ key: `${a.id}:cd`, name: a.name, variant: "CD", price: f.price,
+        img: $("[data-gallery-main]").getAttribute("src").replace(/^(\.\.\/)+/, siteRoot), url: location.pathname });
+    });
     update();
   }
 
   document.addEventListener("keydown", (e) => {
     if (e.key !== "Escape") return;
     if (modal?.classList.contains("open")) closeVideo();
+    if (drawer?.classList.contains("open")) closeCart();
   });
 
 })();

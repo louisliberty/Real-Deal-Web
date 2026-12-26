@@ -15,7 +15,6 @@
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/bebas-neue-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../css/styles.css">
-<script src="../js/stripe-links.js" defer></script>
 <script src="../js/main.js" defer></script>
 </head>
 <body class="theme-charlie">
@@ -28,7 +27,7 @@
     </a>
     <nav class="main-nav" id="main-nav" aria-label="Main"><ul><li><a href="../shop/">Shop</a></li><li><a href="../">Home</a></li><li><a href="../music/">Music</a></li><li><a href="../videos/">Videos</a></li><li><a href="../rap-battles/">Battles</a></li><li><a href="../justice-for-charlie/" class=jfc aria-current="page">#JusticeForCharlie</a></li></ul></nav>
     <div class="header-actions">
-      <a class="btn sm" href="../music/">Listen</a>
+      <button class="cart-open" type="button" data-cart-open aria-label="Open cart"><span>Cart</span> <b data-cart-count>0</b></button>
       <button class="menu-btn" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="Menu"><span></span></button>
     </div>
   </div>
@@ -120,6 +119,17 @@
 <div class="modal" id="video-modal" role="dialog" aria-modal="true" aria-label="Video player">
   <div class="modal-inner"><button class="modal-close" type="button" data-modal-close>Close ✕</button><div data-modal-frame style="width:100%;height:100%"></div></div>
 </div>
+<div class="scrim" data-cart-close></div>
+<aside class="drawer" id="cart" aria-label="Shopping cart" aria-hidden="true">
+  <div class="drawer-head"><h2>Your Cart</h2><button class="drawer-x" type="button" data-cart-close aria-label="Close cart">✕</button></div>
+  <div class="drawer-body" data-cart-lines></div>
+  <div class="drawer-foot">
+    <div class="total"><span>Subtotal</span><span data-cart-total>$0</span></div>
+    <p class="drawer-note">Shipping, if any, is shown at checkout.</p>
+    <button class="btn wide" type="button" data-checkout>Checkout</button>
+    <p class="secure">🔒 Secure checkout by Stripe · Cards · Apple Pay · Google Pay</p>
+  </div>
+</aside>
 <div class="toast" role="status" aria-live="polite"></div>
 </body>
 </html>

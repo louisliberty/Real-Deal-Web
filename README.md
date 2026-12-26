@@ -42,42 +42,30 @@ The site is served straight from the `main` branch. Any change pushed to `main` 
   3. Once the domain checks out, tick **Enforce HTTPS**.
   4. Before you cancel Bandzoogle, export the mailing list and order history. If the domain is registered through Bandzoogle, transfer it first.
 
-## Store checkout: Stripe Payment Links
+## Cart & checkout (Stripe + a free Cloudflare Worker)
 
-There's no monthly fee. Stripe takes its standard card processing fee on each sale. Fans can pay with a card, Apple Pay or Google Pay on Stripe's secure checkout page.
+Fans add items to a cart (saved in their browser), then pay once for the whole order on Stripe's secure checkout page (cards, Apple Pay, Google Pay). Digital albums don't go in the cart: their button goes straight to Bandcamp, which handles the download.
 
-**One-time setup in Stripe**
+A static site can't talk to Stripe by itself, so a tiny **checkout service** runs on Cloudflare's free Workers plan: **`worker/checkout.js`**. It holds the product list and prices, so nobody can change a price in their browser. It asks Stripe for one checkout page covering the cart and sends the buyer there. After paying, buyers land on `/thanks/` and the cart empties.
 
-1. Create a free account at stripe.com and add your bank account for payouts.
-2. Go to **Product catalog → Add product** and create each product with its price. For apparel, create one product per size (for example *Charlie T-Shirt, L*) so the order shows which size to ship.
-3. For each product, go to **Payment Links → New** and set:
-   - **Collect customers' addresses:** billing and shipping. Choose the countries you ship to.
-   - **Shipping rates:** add a flat rate (for example *Standard shipping $5*).
-   - **After payment:** "Don't show confirmation page" → redirect to `https://<your-site>/thanks/`
-   - *Optional:* allow customers to adjust quantity.
-4. Copy each link (`https://buy.stripe.com/...`).
+**Cost:** $0 a month. The Workers free plan allows 100,000 requests a day, and each checkout click is one request. Stripe charges only its normal fee per sale. You don't need to create any products in Stripe.
 
-**Connect the links to the site**
+### One-time setup (about 20 minutes)
 
-Every product option has its own entry in **`js/stripe-links.js`**. Paste each Stripe link next to its key:
+1. **Stripe:** create an account at stripe.com and connect the bank account for payouts. Then go to **Developers → API keys** and copy the **Secret key** (`sk_live_…`). To do a test run first, use test mode's `sk_test_…` key.
+2. **Cloudflare:** create a free account at dash.cloudflare.com, then open **Workers & Pages → Create → Create Worker** and name it `realdeal-checkout`. Click **Deploy**, then **Edit code**. Replace everything with the contents of `worker/checkout.js` and click **Deploy** again.
+3. **Add the key:** in the Worker, go to **Settings → Variables and Secrets → Add** and choose type **Secret**. Name it `STRIPE_SECRET_KEY` and paste the key. The key never goes on the website.
+4. **Optional settings** (same screen, type Text):
+   - `SHIPPING_CENTS`: flat shipping per order in cents, for example `500` for $5.00. Leave it out for no shipping charge.
+   - `SHIP_COUNTRIES`: countries you ship to, for example `US` or `US,CA`. The default is `US`.
+   - `AUTOMATIC_TAX`: set to `true` once Stripe Tax is turned on, if you want sales tax added automatically.
+5. **Connect the site:** copy the Worker's address (for example `https://realdeal-checkout.<account>.workers.dev`). Paste it into `checkoutUrl` at the top of **`js/main.js`**, then commit. Until then, the Checkout button shows "Online checkout is opening soon."
 
-```js
-window.STRIPE_LINKS = {
-  "book": "https://buy.stripe.com/xxxx",
-  "tee:pink:L": "https://buy.stripe.com/xxxx",   // product:color:size
-  "beanie:carolina-blue": "...",                  // no sizes
-  "charlie-album:cd": "...",                      // album CDs
-  ...
-};
-```
+Orders show up in the Stripe dashboard and the Stripe mobile app, with each item's name, color and size plus the shipping address. Stripe emails the buyer a receipt. When the *Charlie* CD is in the cart, checkout adds an optional "Sign the Charlie CD to" box.
 
-Any option without a link shows "Online checkout is opening soon," so a fan never lands on a broken page. Digital albums don't use Stripe: their buttons go straight to the album on Bandcamp, which handles the download. New orders show up in the Stripe dashboard and the Stripe mobile app, and Stripe emails the customer a receipt.
+**When prices or stock change,** the shop pages and `worker/checkout.js` are regenerated together. Paste the new `worker/checkout.js` into the Worker again (step 2) so checkout matches the site.
 
-**Products, colors, sizes and prices** live on each product page in `shop/<product>/index.html` (the `data-product` block lists every color, size, price and which sizes are sold out). Every price, size and sold-out size matches the realdealraps.com store as of December 2026. Most listings are $30 / $50 / $40 with a 2XL–4XL upcharge; a few charge $32 rather than $33 for 2XL, exactly as on the old store.
-
-**Sales tax:** Stripe Tax can calculate and collect it automatically (a paid add-on). Check with an accountant what applies in Pennsylvania before you enable it.
-
-**Adding a product later:** ask Claude, or copy a product card in `shop/index.html`, update its details, and add its Stripe link in `js/stripe-links.js`.
+**Sales tax:** check with an accountant what applies in Pennsylvania before you turn on `AUTOMATIC_TAX`.
 
 ## Other things to fill in
 
@@ -88,7 +76,7 @@ In the `CONFIG` block at the top of `js/main.js`:
 
 Content to confirm or swap:
 
-- **Albums:** digital albums are always bought on Bandcamp ($10). CDs are $20 through Stripe for *The Statute Vol. 2*, *The Statute Vol. 1*, *Charlie*, *The Mount Oliver Project* and *The Working Man's Emcee*. Albums without a CD show the CD option greyed out as "Not available." The *Charlie* CD can be signed on request, so add a custom text field to its Stripe payment link (for example "Name to sign to (optional)").
+- **Albums:** digital albums are always bought on Bandcamp ($10). CDs are $20 through Stripe for *The Statute Vol. 2*, *The Statute Vol. 1*, *Charlie*, *The Mount Oliver Project* and *The Working Man's Emcee*. Albums without a CD show the CD option greyed out as "Not available." The *Charlie* CD can be signed on request; checkout asks for the name automatically.
 - **New album:** on Bandcamp, open the album, click *Share / Embed*, and copy the number after `album=`. Then add a new album card at the top of the grid in `music/index.html` (copy an existing `<article class="bcard">` block and change the album number, title, date and link).
 - **New videos:** copy an existing `<article class="vcard">` block at the top of the grid in `videos/index.html`, then change the YouTube ID (in both `data-yt` and the thumbnail URL), the title and the credit line.
 - **Spotify and Apple Music links** on the home page go to search results. Replace them with direct album links.
@@ -103,7 +91,8 @@ index.html               home page
 music/ videos/ rap-battles/ justice-for-charlie/ shop/ thanks/   one folder per page (index.html inside)
 *.html                   forwarders from the old URLs
 css/styles.css          design system and layout (steel-mill theme)
-js/main.js              menu, video lightbox, sharing, shop filters, Stripe checkout links, signup
+js/main.js              menu, video lightbox, sharing, shop filters, product pages, cart, signup
+worker/checkout.js       Cloudflare Worker: builds one Stripe checkout for the whole cart
 assets/img/             photos, album covers, merch, favicon
 assets/fonts/           self-hosted Bebas Neue, Oswald, Barlow Condensed, Special Elite (SIL OFL)
 ```

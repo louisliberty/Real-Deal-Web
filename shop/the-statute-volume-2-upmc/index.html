@@ -15,7 +15,6 @@
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../../assets/fonts/bebas-neue-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../css/styles.css">
-<script src="../../js/stripe-links.js" defer></script>
 <script src="../../js/main.js" defer></script>
 </head>
 <body>
@@ -28,7 +27,7 @@
     </a>
     <nav class="main-nav" id="main-nav" aria-label="Main"><ul><li><a href="../../shop/" aria-current="page">Shop</a></li><li><a href="../../">Home</a></li><li><a href="../../music/">Music</a></li><li><a href="../../videos/">Videos</a></li><li><a href="../../rap-battles/">Battles</a></li><li><a href="../../justice-for-charlie/" class=jfc>#JusticeForCharlie</a></li></ul></nav>
     <div class="header-actions">
-      <a class="btn sm" href="../../music/">Listen</a>
+      <button class="cart-open" type="button" data-cart-open aria-label="Open cart"><span>Cart</span> <b data-cart-count>0</b></button>
       <button class="menu-btn" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="Menu"><span></span></button>
     </div>
   </div>
@@ -45,7 +44,7 @@
       <div class="pp-body"><ul class="specs"><li>19 tracks</li><li>Released 2024</li><li>Digital download via Bandcamp</li></ul></div>
       <fieldset class="pp-opts"><legend>Format</legend><div class="pp-formats"><label class="pp-opt"><input type="radio" name="fmt" value="digital" checked><span class="pp-opt-l"><b>Digital</b><small>Download via Bandcamp</small></span><span class="pp-opt-p">$10</span></label><label class="pp-opt"><input type="radio" name="fmt" value="cd"><span class="pp-opt-l"><b>CD</b><small>Physical CD</small></span><span class="pp-opt-p">$20</span></label></div></fieldset>
       <button class="btn wide" type="button" data-buy>Buy now</button>
-      <p class="secure">Digital albums are sold and delivered by Bandcamp.</p>
+      <p class="secure">Digital albums are sold and delivered by Bandcamp. CDs go in your cart and check out with Stripe.</p>
       <div class="pp-listen"><p class="eyebrow" style="margin-bottom:12px">Listen</p><iframe class="bc" src="https://bandcamp.com/EmbeddedPlayer/album=4136501191/size=large/bgcol=333333/linkcol=ff6a13/artwork=small/tracklist=true/transparent=true/" title="The Statute Vol. 2: UPMC by Real Deal (Bandcamp player)" style="height:360px" loading="lazy" seamless></iframe></div>
     </div>
   </div>
@@ -80,6 +79,17 @@
 <div class="modal" id="video-modal" role="dialog" aria-modal="true" aria-label="Video player">
   <div class="modal-inner"><button class="modal-close" type="button" data-modal-close>Close ✕</button><div data-modal-frame style="width:100%;height:100%"></div></div>
 </div>
+<div class="scrim" data-cart-close></div>
+<aside class="drawer" id="cart" aria-label="Shopping cart" aria-hidden="true">
+  <div class="drawer-head"><h2>Your Cart</h2><button class="drawer-x" type="button" data-cart-close aria-label="Close cart">✕</button></div>
+  <div class="drawer-body" data-cart-lines></div>
+  <div class="drawer-foot">
+    <div class="total"><span>Subtotal</span><span data-cart-total>$0</span></div>
+    <p class="drawer-note">Shipping, if any, is shown at checkout.</p>
+    <button class="btn wide" type="button" data-checkout>Checkout</button>
+    <p class="secure">🔒 Secure checkout by Stripe · Cards · Apple Pay · Google Pay</p>
+  </div>
+</aside>
 <div class="toast" role="status" aria-live="polite"></div>
 </body>
 </html>

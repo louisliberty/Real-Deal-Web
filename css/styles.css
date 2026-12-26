@@ -585,3 +585,14 @@ iframe.bc{display:block;width:100%;border:0;background:#1b1d20}
 .pc .pc-dots{display:inline-flex;gap:4px;flex-wrap:nowrap}
 .pc .pc-dots i{width:11px;height:11px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
 @media (max-width:560px){.pc .pc-dots + span{display:none}.pc .pc-dots i{width:12px;height:12px}}
+
+/* ---------- tighter vertical rhythm ---------- */
+.section{padding-top:clamp(48px,6vw,80px);padding-bottom:clamp(48px,6vw,80px)}
+.page-head.section{padding-top:clamp(40px,5vw,72px);padding-bottom:clamp(24px,3vw,40px)}
+.page-head .lede{margin-top:14px}
+.latest-bc{padding:clamp(24px,3vw,40px) 0 clamp(16px,2vw,24px)}
+.latest-bc-grid{align-items:start}
+.latest-bc .btn-row{margin-top:22px!important}
+#discography{padding-top:clamp(40px,5vw,64px)}
+.head-row{margin-bottom:28px}
+.belt{min-height:0}

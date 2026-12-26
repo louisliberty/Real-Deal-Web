@@ -15,7 +15,8 @@ Every page lives in its own folder, so URLs are clean: `/music/`, `/videos/`, `/
 | `videos/index.html` | All 40 official music videos, newest first, each playing in a lightbox |
 | `rap-battles/index.html` | KOTD title run, the top 10 battles (newest first, filterable by league) and the career timeline |
 | `justice-for-charlie/index.html` | Charlie's story, ways to help, events and the book (sky-blue theme) |
-| `shop/index.html` | Merch, CDs and the book, with filters and Stripe "Buy now" checkout |
+| `shop/index.html` | Shop grid: every product and album, with filters. Each card links to its product page. |
+| `shop/<product>/index.html` | One page per product (17), for example `/shop/charlie-hoodie/`: photo gallery, description, color picker, every size with its price (sold-out sizes shown), and Buy now. Albums get a Digital/CD format choice and a Bandcamp player. Link to a color directly with `?color=pink`. |
 | `thanks/index.html` | Order-confirmed page that Stripe redirects to after payment |
 
 On phones, a bottom tab bar keeps every section one tap away.
@@ -72,7 +73,7 @@ window.STRIPE_LINKS = {
 
 Any option without a link shows "Online checkout is opening soon," so a fan never lands on a broken page. Digital albums don't use Stripe: their buttons go straight to the album on Bandcamp, which handles the download. New orders show up in the Stripe dashboard and the Stripe mobile app, and Stripe emails the customer a receipt.
 
-**Products, colors, sizes and prices** are listed in `shop/index.html`. Each product card holds its colors, in-stock sizes and price for each size. Prices follow the old store: tees $30 (2XL $33, 3XL $35, 4XL $37), hoodies $50 (2XL $53, 3XL $55, 4XL $57), crewneck $40 (2XL $43), tank, beanie, snapback and book $30. Anything without a price shows "Coming soon."
+**Products, colors, sizes and prices** live on each product page in `shop/<product>/index.html` (the `data-product` block lists every color, size, price and which sizes are sold out). Prices follow the old store: tees $30 (2XL $33, 3XL $35, 4XL $37), hoodies $50 (2XL $53, 3XL $55, 4XL $57), crewneck $40 (2XL $43), tank, beanie, snapback and book $30. Anything without a price shows "Coming soon."
 
 **Sales tax:** Stripe Tax can calculate and collect it automatically (a paid add-on). Check with an accountant what applies in Pennsylvania before you enable it.
 

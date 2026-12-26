@@ -66,8 +66,8 @@ window.STRIPE_LINKS = {
   "chef-tank:black": "",
   "chef-tank:white": "",
   "raise-it-tee:yellow": "",
-  "statute-vol2:cd": "",
-  "statute-vol1:cd": "",
+  "the-statute-volume-2-upmc:cd": "",
+  "the-statute-volume-1:cd": "",
   "charlie-album:cd": "",
-  "mount-oliver:cd": "",
+  "the-mount-oliver-project:cd": "",
 };

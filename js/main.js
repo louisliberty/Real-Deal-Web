@@ -143,77 +143,71 @@
     $$(".bout[data-cats]").forEach((b) => (b.hidden = key !== "all" && !b.dataset.cats.split(" ").includes(key)));
   }));
 
-  /* ---------- shop: colors, sizes, formats, Stripe / Bandcamp checkout ---------- */
+  /* ---------- product pages: gallery, colors, sizes, formats, checkout ---------- */
   const LINKS = window.STRIPE_LINKS || {};
   const fmt = (n) => "$" + (Number.isInteger(n) ? n : n.toFixed(2));
-  const sizeOrder = ["S", "M", "L", "XL", "2XL", "3XL", "4XL"];
+  const goBuy = (key) => { const url = LINKS[key]; if (url) location.href = url; else toast("Online checkout is opening soon"); };
 
-  $$(".prod[data-product]").forEach((card) => {
-    const p = JSON.parse(card.dataset.product);
-    const multi = p.colors.length > 1 || p.colors[0].key;
-    const img = $("[data-img]", card), sizesEl = $("[data-sizes]", card);
-    const priceEl = $("[data-price]", card), varEl = $("[data-variant]", card);
-    const nameEl = $("[data-colorname]", card), buy = $("[data-buy]", card);
+  const gal = $("[data-gallery]");
+  const galMain = $("[data-gallery-main]");
+  const showImg = (src, alt) => { if (galMain) { galMain.src = src; if (alt) galMain.alt = alt; } };
+
+  const pp = $("section[data-product]");
+  if (pp) {
+    const p = JSON.parse(pp.dataset.product);
+    const sizesEl = $("[data-sizes]", pp), sizeWrap = $("[data-size-wrap]", pp);
+    const priceEl = $("[data-price]", pp), buy = $("[data-buy]", pp), nameEl = $("[data-colorname]", pp);
     let color = p.colors[0], size = null;
-
-    const key = () => [p.id, multi && color.key ? color.key : null, size].filter(Boolean).join(":");
+    const inStock = () => (color.sizes || []).filter((x) => !x.out);
     const update = () => {
-      const price = color.sizes ? (size ? color.sizes[size] : null) : color.price;
-      const priced = color.sizes ? Object.keys(color.sizes).length > 0 : color.price != null;
-      priceEl.textContent = priced ? (price != null ? fmt(price) : "Pick a size") : "Coming soon";
-      varEl.textContent = color.sizes ? (size ? "Size " + size : "") : (priced ? "One size" : "");
-      buy.disabled = !priced;
-      buy.textContent = priced ? "Buy now" : "Coming soon";
+      const priced = color.sizes ? inStock().length > 0 : color.price != null;
+      const sel = color.sizes && size ? color.sizes.find((x) => x.s === size) : null;
+      if (!priced) { priceEl.textContent = color.sizes ? "Sold out" : "Coming soon"; }
+      else priceEl.textContent = fmt(color.sizes ? (sel ? sel.price : inStock()[0].price) : color.price);
+      buy.disabled = !priced || (color.sizes && !sel);
+      buy.textContent = !priced ? (color.sizes ? "Sold out" : "Coming soon") : (color.sizes && !sel ? "Pick a size" : "Buy now");
     };
     const renderSizes = () => {
-      const list = color.sizes ? sizeOrder.filter((s) => s in color.sizes) : [];
-      size = list.length === 1 ? list[0] : (list.includes(size) ? size : (list.includes("L") ? "L" : list[0] || null));
-      sizesEl.innerHTML = list.map((s) => `<button type="button" aria-pressed="${s === size}">${s}</button>`).join("");
-      sizesEl.hidden = !list.length;
+      const list = color.sizes || [];
+      const avail = list.filter((x) => !x.out).map((x) => x.s);
+      if (!avail.includes(size)) size = avail.length === 1 ? avail[0] : (avail.includes("L") ? "L" : avail[0] || null);
+      sizesEl.innerHTML = list.map((x) =>
+        `<label class="pp-opt${x.out ? " off" : ""}"><input type="radio" name="size" value="${x.s}"${x.s === size ? " checked" : ""}${x.out ? " disabled" : ""}>` +
+        `<span class="pp-opt-l"><b>${x.s}</b>${x.out ? "<small>Sold out</small>" : ""}</span><span class="pp-opt-p">${fmt(x.price)}</span></label>`).join("");
+      sizeWrap.hidden = !list.length;
     };
-    const pickColor = (k) => {
+    const pickColor = (k, push) => {
       color = p.colors.find((c) => c.key === k) || p.colors[0];
-      img.src = color.img;
-      img.alt = `${p.name}${color.key ? " in " + color.label : ""}`;
-      if (nameEl) nameEl.textContent = color.label + (p.colors.length > 1 ? ` · ${p.colors.length} colors` : "");
-      $$(".sw", card).forEach((b) => b.setAttribute("aria-pressed", b.dataset.color === color.key));
+      showImg(color.img, `${p.name}${color.key ? " in " + color.label : ""}`);
+      if (nameEl) nameEl.textContent = color.label;
+      $$(".pp-color", pp).forEach((b) => b.setAttribute("aria-pressed", b.dataset.color === color.key));
+      $$(".pp-th", pp).forEach((b) => b.setAttribute("aria-pressed", b.dataset.color === color.key));
       renderSizes(); update();
+      if (push && color.key) history.replaceState(null, "", `?color=${color.key}`);
     };
-    card.addEventListener("click", (e) => {
-      const sw = e.target.closest(".sw");
-      if (sw) return pickColor(sw.dataset.color);
-      const sb = e.target.closest("[data-sizes] button");
-      if (sb) { size = sb.textContent; $$("button", sizesEl).forEach((x) => x.setAttribute("aria-pressed", x === sb)); return update(); }
-      if (e.target.closest("[data-buy]")) {
-        const url = LINKS[key()];
-        if (url) location.href = url; else toast("Online checkout is opening soon");
-      }
+    pp.addEventListener("click", (e) => {
+      const c = e.target.closest("[data-color]");
+      if (c) return pickColor(c.dataset.color, true);
+      if (e.target.closest("[data-buy]")) goBuy([p.id, p.multi && color.key ? color.key : null, color.sizes ? size : null].filter(Boolean).join(":"));
     });
-    pickColor(color.key);
-  });
+    sizesEl.addEventListener("change", (e) => { size = e.target.value; update(); });
+    pickColor(new URLSearchParams(location.search).get("color") || color.key, false);
+  }
 
-  $$(".prod[data-album]").forEach((card) => {
-    const a = JSON.parse(card.dataset.album);
-    const priceEl = $("[data-price]", card), varEl = $("[data-variant]", card), buy = $("[data-buy]", card);
+  const ap = $("section[data-album]");
+  if (ap) {
+    const a = JSON.parse(ap.dataset.album);
+    const priceEl = $("[data-price]", ap), buy = $("[data-buy]", ap);
     let f = a.formats[0];
     const update = () => {
-      varEl.textContent = f.label;
       priceEl.textContent = f.price != null ? fmt(f.price) : "Coming soon";
-      buy.textContent = f.key === "digital" ? "Buy on Bandcamp" : (f.price != null ? "Buy now" : "Coming soon");
+      buy.textContent = f.key === "digital" ? "Buy on Bandcamp" : (f.price != null ? "Buy CD" : "CD coming soon");
       buy.disabled = f.key !== "digital" && f.price == null;
-      $$("[data-format]", card).forEach((b) => b.setAttribute("aria-pressed", b.dataset.format === f.key));
     };
-    card.addEventListener("click", (e) => {
-      const fb = e.target.closest("[data-format]");
-      if (fb) { f = a.formats.find((x) => x.key === fb.dataset.format); return update(); }
-      if (e.target.closest("[data-buy]")) {
-        if (f.key === "digital") return window.open(f.url, "_blank", "noopener");
-        const url = LINKS[`${a.id}:cd`];
-        if (url) location.href = url; else toast("Online checkout is opening soon");
-      }
-    });
+    ap.addEventListener("change", (e) => { if (e.target.name === "fmt") { f = a.formats.find((x) => x.key === e.target.value); update(); } });
+    buy.addEventListener("click", () => f.key === "digital" ? window.open(f.url, "_blank", "noopener") : goBuy(`${a.id}:cd`));
     update();
-  });
+  }
 
   document.addEventListener("keydown", (e) => {
     if (e.key !== "Escape") return;

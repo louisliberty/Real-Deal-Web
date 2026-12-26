@@ -725,3 +725,7 @@ iframe.bc{display:block;width:100%;border:0;background:#1b1d20}
 .tile.jfc:hover .bar{background:#9ccaf2}
 .tile.jfc:hover .bar .arrow{background:#111;border-color:#111;color:#7fb8ec}
 .tile[href$="rap-battles/"] .bg{filter:grayscale(1) contrast(1.1) brightness(1.15)}.tile[href$="rap-battles/"]:hover .bg{filter:brightness(1.1)}
+/* arrow box: solid dark chip on the colored bar */
+.tile .bar .arrow{background:#16181b;border-color:#16181b;color:var(--molten);transition:background .2s,color .2s,transform .2s}
+.tile.jfc .bar .arrow{color:#7fb8ec}
+.tile:hover .bar .arrow,.tile.jfc:hover .bar .arrow{background:#16181b;border-color:#16181b;color:var(--paper);transform:translateX(3px)}

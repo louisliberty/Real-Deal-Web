@@ -648,3 +648,5 @@ iframe.bc{display:block;width:100%;border:0;background:#1b1d20}
 .signup{border-color:#5a6068;background:rgba(0,0,0,.5)}
 .signup input::placeholder{color:#a8a297}
 .foot-base{color:#a8a297;border-top-color:#3a3f46}
+.bcard h3 a,.h-link{color:inherit;transition:color .2s}
+.bcard h3 a:hover,.h-link:hover{color:var(--molten)}

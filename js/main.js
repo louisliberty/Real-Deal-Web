@@ -26,26 +26,33 @@
   };
 
   /* ---------- keep scroll position on refresh / hard refresh ----------
-     The browser's own restore can animate from the top or land early before
-     images load, so remember the position per page and put it back instantly. */
+     The position is saved continuously while you scroll (not only when the page closes),
+     then put back instantly on reload and re-applied while images, fonts and embeds
+     finish loading, until the page settles or you scroll yourself. */
   const SCROLL_KEY = "rd-scroll:" + location.pathname;
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
-  const saveScroll = () => { try { sessionStorage.setItem(SCROLL_KEY, String(window.scrollY)); } catch (_) {} };
-  addEventListener("pagehide", saveScroll);
-  addEventListener("beforeunload", saveScroll);
+  const saveScroll = () => { try { sessionStorage.setItem(SCROLL_KEY, String(Math.round(window.scrollY))); } catch (_) {} };
   const nav0 = performance.getEntriesByType?.("navigation")[0];
   const isReload = nav0 ? nav0.type === "reload" : performance.navigation?.type === 1;
-  if (isReload && !location.hash) {
-    const y = parseInt(sessionStorage.getItem(SCROLL_KEY) || "0", 10);
-    if (y > 0) {
-      const go = () => window.scrollTo({ top: y, left: 0, behavior: "instant" });
-      // Show the revealed state above the fold immediately so nothing animates in on refresh.
-      document.documentElement.classList.add("restoring");
-      go();
-      addEventListener("load", go, { once: true });
-      requestAnimationFrame(() => document.documentElement.classList.remove("restoring"));
-    }
+  const savedY = isReload && !location.hash ? parseInt(sessionStorage.getItem(SCROLL_KEY) || "0", 10) : 0;
+  let restoring = savedY > 0;
+  if (restoring) {
+    const stop = () => { restoring = false; };
+    ["wheel", "touchstart", "keydown", "mousedown"].forEach((ev) => addEventListener(ev, stop, { once: true, passive: true }));
+    const go = () => { if (restoring && Math.abs(window.scrollY - savedY) > 1) window.scrollTo({ top: savedY, left: 0, behavior: "instant" }); };
+    document.documentElement.classList.add("restoring");
+    go();
+    requestAnimationFrame(() => { go(); document.documentElement.classList.remove("restoring"); });
+    addEventListener("load", () => { go(); [150, 400, 900, 1600].forEach((t) => setTimeout(go, t)); setTimeout(stop, 2000); }, { once: true });
+    if (window.ResizeObserver) { const ro = new ResizeObserver(go); ro.observe(document.body); setTimeout(() => ro.disconnect(), 4000); }
   }
+  let saveTick = 0;
+  addEventListener("scroll", () => {
+    if (restoring) return;           // don't overwrite the saved spot while restoring
+    if (saveTick) return;
+    saveTick = requestAnimationFrame(() => { saveTick = 0; saveScroll(); });
+  }, { passive: true });
+  addEventListener("pagehide", () => { if (!restoring) saveScroll(); });
 
   /* smooth scrolling for in-page links only */
   document.addEventListener("click", (e) => {
@@ -105,6 +112,13 @@
     lastFocus?.focus();
   };
   $$("[data-yt]").forEach((b) => b.addEventListener("click", () => openVideo(b.dataset.yt)));
+  // Clicking inside the YouTube player moves the keyboard into it, where the page can't hear Esc.
+  // When that happens, hand the keyboard straight back so Esc still closes the window.
+  addEventListener("blur", () => setTimeout(() => {
+    if (modal?.classList.contains("open") && document.activeElement && document.activeElement.tagName === "IFRAME") {
+      $("[data-modal-close]", modal).focus({ preventScroll: true });
+    }
+  }, 0));
   $("[data-modal-close]")?.addEventListener("click", closeVideo);
   modal?.addEventListener("click", (e) => { if (e.target === modal) closeVideo(); });
 

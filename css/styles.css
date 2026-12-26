@@ -741,3 +741,8 @@ iframe.bc{display:block;width:100%;border:0;background:#1b1d20}
 .trust-card span{display:block;font-size:15px;color:#b4afa6;margin-top:3px}
 .shopbar .trust-card{margin-left:auto}
 @media (max-width:700px){.shopbar .trust-card{margin-left:0;max-width:none;width:100%}}
+/* phones: Support and Explore side by side */
+@media (max-width:880px){
+  .foot-cols{grid-template-columns:1fr 1fr;gap:36px 24px}
+  .foot-cols>div:first-child,.foot-cols>div:last-child{grid-column:1/-1}
+}

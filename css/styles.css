@@ -739,3 +739,5 @@ iframe.bc{display:block;width:100%;border:0;background:#1b1d20}
 .trust-card svg{color:var(--molten);flex:none;margin-top:2px}
 .trust-card b{display:block;font-family:var(--label);font-weight:500;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--paper)}
 .trust-card span{display:block;font-size:15px;color:#b4afa6;margin-top:3px}
+.shopbar .trust-card{margin-left:auto}
+@media (max-width:700px){.shopbar .trust-card{margin-left:0;max-width:none;width:100%}}

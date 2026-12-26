@@ -724,3 +724,4 @@ iframe.bc{display:block;width:100%;border:0;background:#1b1d20}
 .tile.jfc .bar{background:#7fb8ec}
 .tile.jfc:hover .bar{background:#9ccaf2}
 .tile.jfc:hover .bar .arrow{background:#111;border-color:#111;color:#7fb8ec}
+.tile[href$="rap-battles/"] .bg{filter:grayscale(1) contrast(1.1) brightness(1.15)}.tile[href$="rap-battles/"]:hover .bg{filter:brightness(1.1)}

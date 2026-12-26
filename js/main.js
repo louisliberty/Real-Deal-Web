@@ -310,6 +310,5 @@
   const small = matchMedia("(max-width: 700px)").matches;
   document.querySelectorAll("iframe.bc[data-bc-full]").forEach(f => {
     if (small) { f.style.height = "120px"; f.src = f.dataset.bcCompact; f.classList.add("bc-compact"); }
-    else { f.src = f.dataset.bcFull; }
   });
 })();

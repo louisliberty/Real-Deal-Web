@@ -757,3 +757,13 @@ iframe.bc{display:block;width:100%;border:0;background:#1b1d20}
   .yt.small .play{right:16px;top:auto;bottom:14px;margin:0}
   .yt.small::before{background:linear-gradient(0deg,rgba(8,8,9,.45),rgba(8,8,9,0) 50%)}
 }
+/* album cards: cover thumbnail beside the title */
+.bcard-head{display:flex;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.bcard-cover{flex:none;width:96px;height:96px;border:1px solid #3a3f46;overflow:hidden;background:#1a1c1f}
+.bcard-cover img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.bcard-cover:hover img{transform:scale(1.05)}
+.bcard-title{flex:1;min-width:0}
+.bcard-head .chip{flex-basis:100%;width:fit-content;flex-grow:0}
+@media (max-width:700px){.bcard-cover{width:76px;height:76px}.bcard-head{gap:14px}}
+.bcard-head,.bcard-head{flex-direction:row!important;flex-wrap:nowrap}
+.bcard-title .chip{display:inline-block;margin-top:10px;width:auto}

@@ -663,3 +663,6 @@ iframe.bc{display:block;width:100%;border:0;background:#1b1d20}
 .belt-compact .statgrid span{font-size:12px;line-height:1.5}
 @media (max-width:880px){.belt-compact .statgrid{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.belt-compact .statgrid div{flex-direction:column;align-items:flex-start;gap:4px;padding:16px}}
+.socials a svg{display:block;transition:color .2s}
+.socials a[aria-label="YouTube"]:hover{color:#ff0033;border-color:#ff0033}
+.socials a[aria-label="Spotify"]:hover{color:#1ed760;border-color:#1ed760}

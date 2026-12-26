@@ -651,3 +651,15 @@ iframe.bc{display:block;width:100%;border:0;background:#1b1d20}
 .bcard h3 a,.h-link{color:inherit;transition:color .2s}
 .bcard h3 a:hover,.h-link:hover{color:var(--molten)}
 .callout{max-width:440px;margin:0;padding:16px 20px;border:1px solid #3a3f46;border-left:3px solid var(--molten);background:rgba(255,255,255,.025);font-size:18px;line-height:1.45;color:#cfc9bf}
+
+/* ---------- Rap Battles intro: compact ---------- */
+.belt-compact{padding:clamp(36px,4.5vw,60px) 0 clamp(32px,4vw,52px)}
+.belt-compact .wrap{display:block}
+.belt-compact .crown{font-size:clamp(52px,6.6vw,96px);line-height:.9}
+.belt-compact .lede{margin-top:14px;max-width:720px}
+.belt-compact .statgrid{grid-template-columns:repeat(4,1fr);margin-top:28px}
+.belt-compact .statgrid div{padding:18px 22px;display:flex;align-items:center;gap:16px}
+.belt-compact .statgrid b{font-size:clamp(40px,3.6vw,56px);flex:none}
+.belt-compact .statgrid span{font-size:12px;line-height:1.5}
+@media (max-width:880px){.belt-compact .statgrid{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.belt-compact .statgrid div{flex-direction:column;align-items:flex-start;gap:4px;padding:16px}}

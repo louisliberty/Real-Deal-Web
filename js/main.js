@@ -200,11 +200,13 @@
     const priceEl = $("[data-price]", ap), buy = $("[data-buy]", ap);
     let f = a.formats[0];
     const update = () => {
-      priceEl.textContent = f.price != null ? fmt(f.price) : "Coming soon";
-      buy.textContent = f.key === "digital" ? "Buy on Bandcamp" : (f.price != null ? "Buy CD" : "CD coming soon");
-      buy.disabled = f.key !== "digital" && f.price == null;
+      priceEl.textContent = fmt(f.price);
+      buy.textContent = f.key === "digital" ? "Buy on Bandcamp" : "Buy CD";
     };
-    ap.addEventListener("change", (e) => { if (e.target.name === "fmt") { f = a.formats.find((x) => x.key === e.target.value); update(); } });
+    ap.addEventListener("change", (e) => {
+      const next = e.target.name === "fmt" && a.formats.find((x) => x.key === e.target.value);
+      if (next && next.available) { f = next; update(); }
+    });
     buy.addEventListener("click", () => f.key === "digital" ? window.open(f.url, "_blank", "noopener") : goBuy(`${a.id}:cd`));
     update();
   }

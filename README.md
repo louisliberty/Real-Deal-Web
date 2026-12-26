@@ -88,7 +88,8 @@ In the `CONFIG` block at the top of `js/main.js`:
 
 Content to confirm or swap:
 
-- **Still unpriced (showing "Coming soon"):** CDs, the white Charlie hoodie, the navy and white Charlie tanks, the Ya Boy RD Da Chef tee and tank, and the Raise It tee.
+- **CDs** show as "Not available" on each album page until a price is added. Digital albums are always bought on Bandcamp ($10).
+- **Still unpriced (showing "Coming soon"):** the white Charlie hoodie, the navy and white Charlie tanks, the Ya Boy RD Da Chef tee and tank, and the Raise It tee.
 - **New album:** on Bandcamp, open the album, click *Share / Embed*, and copy the number after `album=`. Then add a new album card at the top of the grid in `music/index.html` (copy an existing `<article class="bcard">` block and change the album number, title, date and link).
 - **New videos:** copy an existing `<article class="vcard">` block at the top of the grid in `videos/index.html`, then change the YouTube ID (in both `data-yt` and the thumbnail URL), the title and the credit line.
 - **Spotify and Apple Music links** on the home page go to search results. Replace them with direct album links.

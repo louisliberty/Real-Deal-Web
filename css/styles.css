@@ -578,3 +578,4 @@ iframe.bc{display:block;width:100%;border:0;background:#1b1d20}
 .pp-info .secure{margin-top:14px}
 .pp-listen{margin-top:40px;padding-top:28px;border-top:1px solid #2b2f34}
 @media (max-width:880px){.pp-grid{grid-template-columns:1fr}.pp-media{position:static}.pp-h{font-size:clamp(56px,16vw,88px)}}
+.pp-opt.na .pp-opt-p{text-decoration:none;font-family:var(--label);font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}

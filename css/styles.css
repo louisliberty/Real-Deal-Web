@@ -579,3 +579,9 @@ iframe.bc{display:block;width:100%;border:0;background:#1b1d20}
 .pp-listen{margin-top:40px;padding-top:28px;border-top:1px solid #2b2f34}
 @media (max-width:880px){.pp-grid{grid-template-columns:1fr}.pp-media{position:static}.pp-h{font-size:clamp(56px,16vw,88px)}}
 .pp-opt.na .pp-opt-p{text-decoration:none;font-family:var(--label);font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+/* shop cards: clean stack — title, label, price, colors */
+.pc .pc-price{font-family:var(--label);font-weight:500;font-size:20px;letter-spacing:.02em;color:var(--molten);margin-top:10px;white-space:nowrap}
+.pc .pc-meta{display:flex;align-items:center;gap:10px;margin-top:10px;font-family:var(--label);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.pc .pc-dots{display:inline-flex;gap:4px;flex-wrap:nowrap}
+.pc .pc-dots i{width:11px;height:11px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+@media (max-width:560px){.pc .pc-dots + span{display:none}.pc .pc-dots i{width:12px;height:12px}}

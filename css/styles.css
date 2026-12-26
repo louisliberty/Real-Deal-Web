@@ -733,3 +733,9 @@ iframe.bc{display:block;width:100%;border:0;background:#1b1d20}
 .signup input:focus,.signup input:focus-visible{outline:none}
 .signup:focus-within{border-color:var(--molten);box-shadow:0 0 0 1px var(--molten)}
 .signup button:focus-visible{outline:2px solid #111;outline-offset:-5px}
+/* Shop: checkout info card beside the heading */
+.shop-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;position:relative;z-index:1}
+.trust-card{display:flex;gap:14px;align-items:flex-start;padding:16px 20px;border:1px solid #3a3f46;border-left:3px solid var(--molten);background:rgba(22,24,27,.85);max-width:320px}
+.trust-card svg{color:var(--molten);flex:none;margin-top:2px}
+.trust-card b{display:block;font-family:var(--label);font-weight:500;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--paper)}
+.trust-card span{display:block;font-size:15px;color:#b4afa6;margin-top:3px}

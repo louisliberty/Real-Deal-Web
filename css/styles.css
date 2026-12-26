@@ -666,3 +666,8 @@ iframe.bc{display:block;width:100%;border:0;background:#1b1d20}
 .socials a svg{display:block;transition:color .2s}
 .socials a[aria-label="YouTube"]:hover{color:#ff0033;border-color:#ff0033}
 .socials a[aria-label="Spotify"]:hover{color:#1ed760;border-color:#1ed760}
+.socials a[aria-label="YouTube"]{color:#ff0033}
+.socials a[aria-label="Spotify"]{color:#1ed760}
+.socials a[aria-label="YouTube"]:hover,.socials a[aria-label="Spotify"]:hover{background:rgba(255,255,255,.06)}
+.socials a[aria-label="YouTube"]:hover{border-color:#ff0033}
+.socials a[aria-label="Spotify"]:hover{border-color:#1ed760}

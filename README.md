@@ -58,21 +58,25 @@ There's no monthly fee. Stripe takes its standard card processing fee on each sa
 
 **Connect the links to the site**
 
-Open **`js/main.js`** and paste each link into `STRIPE_LINKS`:
+Every product option has its own entry in **`js/stripe-links.js`**. Paste each Stripe link next to its key:
 
 ```js
-const STRIPE_LINKS = {
+window.STRIPE_LINKS = {
   "book": "https://buy.stripe.com/xxxx",
-  "tee:S": "https://buy.stripe.com/xxxx", "tee:M": "...", // one per size
+  "tee:pink:L": "https://buy.stripe.com/xxxx",   // product:color:size
+  "beanie:carolina-blue": "...",                  // no sizes
+  "charlie-album:cd": "...",                      // album CDs
   ...
 };
 ```
 
-Any product without a link shows "Online checkout is opening soon," so a fan never lands on a broken page. New orders show up in the Stripe dashboard and the Stripe mobile app, and Stripe emails the customer a receipt.
+Any option without a link shows "Online checkout is opening soon," so a fan never lands on a broken page. Digital albums don't use Stripe: their buttons go straight to the album on Bandcamp, which handles the download. New orders show up in the Stripe dashboard and the Stripe mobile app, and Stripe emails the customer a receipt.
+
+**Products, colors, sizes and prices** are listed in `shop/index.html`. Each product card holds its colors, in-stock sizes and price for each size. Prices follow the old store: tees $30 (2XL $33, 3XL $35, 4XL $37), hoodies $50 (2XL $53, 3XL $55, 4XL $57), crewneck $40 (2XL $43), tank, beanie, snapback and book $30. Anything without a price shows "Coming soon."
 
 **Sales tax:** Stripe Tax can calculate and collect it automatically (a paid add-on). Check with an accountant what applies in Pennsylvania before you enable it.
 
-**Adding a product later:** copy a product block in `shop/index.html`, change `data-id`, the name, the price and the image, then add its link to `STRIPE_LINKS`.
+**Adding a product later:** ask Claude, or copy a product card in `shop/index.html`, update its details, and add its Stripe link in `js/stripe-links.js`.
 
 ## Other things to fill in
 
@@ -83,7 +87,7 @@ In the `CONFIG` block at the top of `js/main.js`:
 
 Content to confirm or swap:
 
-- **Prices** in `shop/index.html` are placeholders. Make them match the prices in Stripe.
+- **Still unpriced (showing "Coming soon"):** CDs, the white Charlie hoodie, the navy and white Charlie tanks, the Ya Boy RD Da Chef tee and tank, and the Raise It tee.
 - **New album:** on Bandcamp, open the album, click *Share / Embed*, and copy the number after `album=`. Then add a new album card at the top of the grid in `music/index.html` (copy an existing `<article class="bcard">` block and change the album number, title, date and link).
 - **New videos:** copy an existing `<article class="vcard">` block at the top of the grid in `videos/index.html`, then change the YouTube ID (in both `data-yt` and the thumbnail URL), the title and the credit line.
 - **Spotify and Apple Music links** on the home page go to search results. Replace them with direct album links.

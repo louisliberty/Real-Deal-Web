@@ -10,21 +10,6 @@
     shareText: "Charlie's story. 2 years is not enough. #JusticeForCharlie",
   };
 
-  /* ---------- STRIPE PAYMENT LINKS ----------
-     Paste each product's Stripe Payment Link (https://buy.stripe.com/...) here.
-     Apparel uses one link per size: "id:SIZE". Anything left empty shows
-     "checkout opening soon" instead of sending fans to a dead link. */
-  const STRIPE_LINKS = {
-    "book": "",
-    "tee:S": "", "tee:M": "", "tee:L": "", "tee:XL": "", "tee:2XL": "",
-    "beanie:OSFA": "",
-    "hoodie:S": "", "hoodie:M": "", "hoodie:L": "", "hoodie:XL": "", "hoodie:2XL": "",
-    "cd-statute-vol2": "",
-    "cd-charlie": "",
-    "cd-mount-oliver": "",
-    "cd-wme": "",
-  };
-
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const toastEl = $(".toast");
@@ -158,20 +143,77 @@
     $$(".bout[data-cats]").forEach((b) => (b.hidden = key !== "all" && !b.dataset.cats.split(" ").includes(key)));
   }));
 
-  /* size pickers */
-  $$(".sizes").forEach((g) => g.addEventListener("click", (e) => {
-    const b = e.target.closest("button"); if (!b) return;
-    $$("button", g).forEach((x) => x.setAttribute("aria-pressed", x === b));
-  }));
+  /* ---------- shop: colors, sizes, formats, Stripe / Bandcamp checkout ---------- */
+  const LINKS = window.STRIPE_LINKS || {};
+  const fmt = (n) => "$" + (Number.isInteger(n) ? n : n.toFixed(2));
+  const sizeOrder = ["S", "M", "L", "XL", "2XL", "3XL", "4XL"];
 
-  /* ---------- Stripe "Buy now" ---------- */
-  $$("[data-buy]").forEach((b) => b.addEventListener("click", () => {
-    const p = b.closest(".prod");
-    const size = $(".sizes [aria-pressed='true']", p)?.textContent.trim();
-    const url = STRIPE_LINKS[size ? `${p.dataset.id}:${size}` : p.dataset.id];
-    if (url) location.href = url;
-    else toast("Online checkout is opening soon");
-  }));
+  $$(".prod[data-product]").forEach((card) => {
+    const p = JSON.parse(card.dataset.product);
+    const multi = p.colors.length > 1 || p.colors[0].key;
+    const img = $("[data-img]", card), sizesEl = $("[data-sizes]", card);
+    const priceEl = $("[data-price]", card), varEl = $("[data-variant]", card);
+    const nameEl = $("[data-colorname]", card), buy = $("[data-buy]", card);
+    let color = p.colors[0], size = null;
+
+    const key = () => [p.id, multi && color.key ? color.key : null, size].filter(Boolean).join(":");
+    const update = () => {
+      const price = color.sizes ? (size ? color.sizes[size] : null) : color.price;
+      const priced = color.sizes ? Object.keys(color.sizes).length > 0 : color.price != null;
+      priceEl.textContent = priced ? (price != null ? fmt(price) : "Pick a size") : "Coming soon";
+      varEl.textContent = color.sizes ? (size ? "Size " + size : "") : (priced ? "One size" : "");
+      buy.disabled = !priced;
+      buy.textContent = priced ? "Buy now" : "Coming soon";
+    };
+    const renderSizes = () => {
+      const list = color.sizes ? sizeOrder.filter((s) => s in color.sizes) : [];
+      size = list.length === 1 ? list[0] : (list.includes(size) ? size : (list.includes("L") ? "L" : list[0] || null));
+      sizesEl.innerHTML = list.map((s) => `<button type="button" aria-pressed="${s === size}">${s}</button>`).join("");
+      sizesEl.hidden = !list.length;
+    };
+    const pickColor = (k) => {
+      color = p.colors.find((c) => c.key === k) || p.colors[0];
+      img.src = color.img;
+      img.alt = `${p.name}${color.key ? " in " + color.label : ""}`;
+      if (nameEl) nameEl.textContent = color.label + (p.colors.length > 1 ? ` · ${p.colors.length} colors` : "");
+      $$(".sw", card).forEach((b) => b.setAttribute("aria-pressed", b.dataset.color === color.key));
+      renderSizes(); update();
+    };
+    card.addEventListener("click", (e) => {
+      const sw = e.target.closest(".sw");
+      if (sw) return pickColor(sw.dataset.color);
+      const sb = e.target.closest("[data-sizes] button");
+      if (sb) { size = sb.textContent; $$("button", sizesEl).forEach((x) => x.setAttribute("aria-pressed", x === sb)); return update(); }
+      if (e.target.closest("[data-buy]")) {
+        const url = LINKS[key()];
+        if (url) location.href = url; else toast("Online checkout is opening soon");
+      }
+    });
+    pickColor(color.key);
+  });
+
+  $$(".prod[data-album]").forEach((card) => {
+    const a = JSON.parse(card.dataset.album);
+    const priceEl = $("[data-price]", card), varEl = $("[data-variant]", card), buy = $("[data-buy]", card);
+    let f = a.formats[0];
+    const update = () => {
+      varEl.textContent = f.label;
+      priceEl.textContent = f.price != null ? fmt(f.price) : "Coming soon";
+      buy.textContent = f.key === "digital" ? "Buy on Bandcamp" : (f.price != null ? "Buy now" : "Coming soon");
+      buy.disabled = f.key !== "digital" && f.price == null;
+      $$("[data-format]", card).forEach((b) => b.setAttribute("aria-pressed", b.dataset.format === f.key));
+    };
+    card.addEventListener("click", (e) => {
+      const fb = e.target.closest("[data-format]");
+      if (fb) { f = a.formats.find((x) => x.key === fb.dataset.format); return update(); }
+      if (e.target.closest("[data-buy]")) {
+        if (f.key === "digital") return window.open(f.url, "_blank", "noopener");
+        const url = LINKS[`${a.id}:cd`];
+        if (url) location.href = url; else toast("Online checkout is opening soon");
+      }
+    });
+    update();
+  });
 
   document.addEventListener("keydown", (e) => {
     if (e.key !== "Escape") return;

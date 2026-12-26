@@ -510,3 +510,15 @@ iframe.bc{display:block;width:100%;border:0;background:#1b1d20}
 #latest iframe.bc{margin-bottom:6px}
 @media (max-width:980px){.latest-bc-grid,.bgrid{grid-template-columns:1fr}}
 @media (max-width:560px){.bcard{padding:16px}.bcard-head{flex-direction:column}}
+
+/* shop: color swatches, formats */
+.prod .desc{font-size:16px;color:var(--muted);margin-top:2px}
+.prod .colorname{font-family:var(--label);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ash);margin-top:10px}
+.swatches{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.sw{width:26px;height:26px;border-radius:50%;background:var(--c);border:2px solid #2b2f34;padding:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.15)}
+.sw[aria-pressed="true"]{outline:2px solid var(--molten);outline-offset:2px}
+.prod .sizes{margin-top:12px}
+.prod .sizes[hidden]{display:none}
+.prod .pr span{font-family:var(--label);font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.btn:disabled{background:#2a2d31;border-color:#3a3f46;color:#8d8880;cursor:not-allowed;transform:none}
+.prod.album .im.cd img{width:78%}

@@ -715,3 +715,12 @@ iframe.bc{display:block;width:100%;border:0;background:#1b1d20}
 .tile.jfc h3{font-size:clamp(26px,2.2vw,34px)}
 @media (max-width:880px){.tile,.tile.big{min-height:300px}}
 @media (max-width:560px){.tile,.tile.big{min-height:250px}}
+/* filled caption bars */
+.tile .bar{background:var(--molten);border-top:0;padding:14px 18px 14px 22px;transition:background .2s}
+.tile .bar h3{color:#111}
+.tile .bar .arrow{border-color:rgba(0,0,0,.45);color:#111;background:transparent}
+.tile:hover .bar{background:#ff8434}
+.tile:hover .bar .arrow{background:#111;border-color:#111;color:var(--molten)}
+.tile.jfc .bar{background:#7fb8ec}
+.tile.jfc:hover .bar{background:#9ccaf2}
+.tile.jfc:hover .bar .arrow{background:#111;border-color:#111;color:#7fb8ec}

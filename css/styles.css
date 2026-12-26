@@ -637,3 +637,14 @@ iframe.bc{display:block;width:100%;border:0;background:#1b1d20}
   .site-header .cart-open::before{width:24px;height:24px}
   .site-header .cart-open b{min-width:26px;height:26px;font-size:14px}
 }
+
+/* ---------- footer: brighter text on the diamond plate ---------- */
+.site-footer p{color:#d2ccc1}
+.site-footer li a{color:#e2ddd3}
+.site-footer li a:hover{color:var(--molten)}
+.site-footer li a.jfc,.site-footer li a[style*="charlie"]{color:#9cc8f2!important}
+.site-footer .logo .sub{color:#b8b2a7}
+.socials a{color:#e2ddd3;border-color:#5a6068;background:rgba(0,0,0,.45)}
+.signup{border-color:#5a6068;background:rgba(0,0,0,.5)}
+.signup input::placeholder{color:#a8a297}
+.foot-base{color:#a8a297;border-top-color:#3a3f46}
